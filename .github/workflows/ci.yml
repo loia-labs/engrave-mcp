@@ -152,28 +152,39 @@ jobs:
           $targets = @(pixi run --locked python tests/run_lanes.py --group ci --list-binaries)
           pixi run --locked python scripts/bbuild.py --profile release --build-directory $env:BUILD_DIR -j 4 build @targets
 
-      - name: Select changed host C++ files
-        id: changed-cpp
-        if: github.event_name == 'pull_request' && runner.os == 'Linux'
+      - name: Select host C++ lint scope
+        id: host-lint
+        if: runner.os == 'Linux'
         shell: bash
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if ! git diff --quiet --diff-filter=ACMRT "$BASE_SHA"...HEAD -- engrave_mcp; then
-            echo "selected=true" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            if ! git diff --quiet --diff-filter=ACMRT "$BASE_SHA"...HEAD -- engrave_mcp; then
+              echo "mode=changed" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "mode=full" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Install clice for changed files
-        if: steps.changed-cpp.outputs.selected == 'true'
+      - name: Install clice for host lint
+        if: runner.os == 'Linux' && steps.host-lint.outputs.mode != ''
         shell: bash
         run: bash scripts/ci-install-clice.sh
 
-      - name: Lint changed host files
-        if: steps.changed-cpp.outputs.selected == 'true'
+      - name: Lint host C++ files
+        if: runner.os == 'Linux' && steps.host-lint.outputs.mode != ''
         shell: bash
         env:
+          LINT_MODE: ${{ steps.host-lint.outputs.mode }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: pixi run --locked lint --changed "$BASE_SHA" -- engrave_mcp
+        run: |
+          if [[ "$LINT_MODE" == "changed" ]]; then
+            pixi run --locked lint --changed "$BASE_SHA" -j 4 -- engrave_mcp
+          else
+            pixi run --locked lint -j 4 engrave_mcp
+          fi
 
       - name: Save Bazel repository cache
         if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.repo-cache.outputs.cache-hit != 'true' }}
