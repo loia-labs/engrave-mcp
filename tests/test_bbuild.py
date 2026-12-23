@@ -1,12 +1,10 @@
 """Regression tests for scripts/bbuild.py target mapping, BEP staging, and compdb generation."""
 
 import importlib.util
-import io
 import json
 import os
 import sys
 import tempfile
-import threading
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -17,12 +15,6 @@ SPEC = importlib.util.spec_from_file_location("bbuild_under_test", BBUILD_PATH)
 assert SPEC and SPEC.loader
 bbuild = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(bbuild)
-
-MCP_PATH = REPO_ROOT / "scripts/bazel_server_mcp.py"
-MCP_SPEC = importlib.util.spec_from_file_location("bazel_server_mcp_under_test", MCP_PATH)
-assert MCP_SPEC and MCP_SPEC.loader
-bazel_server_mcp = importlib.util.module_from_spec(MCP_SPEC)
-MCP_SPEC.loader.exec_module(bazel_server_mcp)
 
 
 class BBuildTests(unittest.TestCase):
@@ -1121,136 +1113,6 @@ class BBuildTests(unittest.TestCase):
                 if arg != "--nobuild_event_json_file_path_conversion" and not arg.startswith("--build_event_json_file=")
             ]
             self.assertEqual(normalized_preload, normalized_build)
-
-
-class BazelServerMcpPreloadTests(unittest.TestCase):
-    def test_preload_runs_once_per_pid_and_reruns_on_pid_change(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            output_base = root / "output_base"
-            output_base.mkdir()
-            current_pid = [101]
-            preload_cmds: list[list[str]] = []
-
-            def fake_run(cmd, **kwargs):
-                res = MagicMock()
-                res.returncode = 0
-                res.stderr = ""
-                if cmd[0] == "fake-bazel":
-                    res.stdout = f"server_pid: {current_pid[0]}\noutput_base: {output_base}\n"
-                else:
-                    preload_cmds.append(cmd)
-                    res.stdout = ""
-                return res
-
-            manager = bazel_server_mcp.BazelServerManager({"host": root}, repo_root=REPO_ROOT)
-
-            with (
-                patch.object(bazel_server_mcp, "find_bazel", return_value="fake-bazel"),
-                patch.object(bazel_server_mcp, "pid_alive", return_value=True),
-                patch.object(bazel_server_mcp, "read_pid_from_output_base", side_effect=lambda _: current_pid[0]),
-                patch.object(bazel_server_mcp.subprocess, "run", side_effect=fake_run),
-            ):
-                self.assertFalse(manager.status()["projects"][0]["preloaded"])
-
-                info = manager.start("host")
-                self.assertEqual(info["server_pid"], 101)
-                self.assertFalse(manager.status()["projects"][0]["preloaded"])
-
-                first = manager.ensure_preloaded("host", ["engrave_mcp"], server_pid=info["server_pid"])
-                self.assertEqual(first, 101)
-                self.assertEqual(
-                    preload_cmds,
-                    [
-                        [
-                            sys.executable,
-                            str(REPO_ROOT / "scripts/bbuild.py"),
-                            "--profile",
-                            "release",
-                            "preload",
-                            "engrave_mcp",
-                        ]
-                    ],
-                )
-                self.assertTrue(manager.status()["projects"][0]["preloaded"])
-
-                # Same server_pid: must not re-run preload.
-                second = manager.ensure_preloaded("host", ["engrave_mcp"])
-                self.assertIsNone(second)
-                self.assertEqual(len(preload_cmds), 1)
-                self.assertTrue(manager.status()["projects"][0]["preloaded"])
-
-                # JVM restarted with a new PID: status flips to False and preload re-runs once.
-                current_pid[0] = 202
-                self.assertFalse(manager.status()["projects"][0]["preloaded"])
-
-                third = manager.ensure_preloaded("host", ["engrave_mcp"])
-                self.assertEqual(third, 202)
-                self.assertEqual(len(preload_cmds), 2)
-                self.assertTrue(manager.status()["projects"][0]["preloaded"])
-
-    def test_keepalive_preload_handles_failure_without_crashing(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory).resolve()
-            output_base = root / "output_base"
-            output_base.mkdir()
-            should_fail = [True]
-            preload_cmds: list[list[str]] = []
-
-            def fake_run(cmd, **kwargs):
-                res = MagicMock()
-                if cmd[0] == "fake-bazel":
-                    res.returncode = 0
-                    res.stdout = f"server_pid: 303\noutput_base: {output_base}\n"
-                    res.stderr = ""
-                else:
-                    preload_cmds.append(cmd)
-                    res.returncode = 1 if should_fail[0] else 0
-                    res.stdout = ""
-                    res.stderr = "simulated preload failure" if should_fail[0] else ""
-                return res
-
-            manager = bazel_server_mcp.BazelServerManager({"host": root}, repo_root=REPO_ROOT)
-            stderr_buf = io.StringIO()
-
-            with (
-                patch.object(bazel_server_mcp, "find_bazel", return_value="fake-bazel"),
-                patch.object(bazel_server_mcp, "pid_alive", return_value=True),
-                patch.object(bazel_server_mcp, "read_pid_from_output_base", return_value=303),
-                patch.object(bazel_server_mcp.subprocess, "run", side_effect=fake_run),
-                patch.object(bazel_server_mcp.sys, "stderr", stderr_buf),
-            ):
-                stop_event = threading.Event()
-                thread = bazel_server_mcp.start_keepalive_thread(
-                    manager,
-                    ["host"],
-                    interval_secs=0,
-                    stop_event=stop_event,
-                    preload=True,
-                )
-                assert thread is not None
-                thread.join(timeout=5)
-                self.assertFalse(thread.is_alive())
-                self.assertIn("failed to preload host", stderr_buf.getvalue())
-                self.assertFalse(manager.status()["projects"][0]["preloaded"])
-
-                # A subsequent tick recovers once preload succeeds.
-                should_fail[0] = False
-                thread2 = bazel_server_mcp.start_keepalive_thread(
-                    manager,
-                    ["host"],
-                    interval_secs=0,
-                    stop_event=threading.Event(),
-                    preload=True,
-                )
-                assert thread2 is not None
-                thread2.join(timeout=5)
-                self.assertFalse(thread2.is_alive())
-                self.assertTrue(manager.status()["projects"][0]["preloaded"])
-                self.assertEqual(
-                    preload_cmds[-1],
-                    [sys.executable, str(REPO_ROOT / "scripts/bbuild.py"), "--profile", "release", "preload"],
-                )
 
     def test_sanitize_bazel_env_strips_sill_root_from_windows_path(self):
         import _bazel_common

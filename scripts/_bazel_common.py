@@ -1,4 +1,4 @@
-"""Shared stdlib-only Bazel binary discovery helper for scripts/bbuild.py and scripts/bazel_server_mcp.py."""
+"""Shared stdlib-only Bazel binary discovery helper for scripts/bbuild.py."""
 
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ def sanitize_bazel_env(base_env: Mapping[str, str] | None = None, *, is_windows:
     from `BAZEL_SH` or the first `bash.exe` on `PATH`. The `sill` MCP shell
     prepends its own directory (containing `bash.exe`) to `PATH` and sets
     `SILL_TOOLS_DIR=<sill_root>/tools`; stripping `<sill_root>` from `PATH` when
-    `BAZEL_SH` is unset keeps startup options identical across `sill`, `pwsh`,
-    and `bazel-server` MCP so invocations share the warm Bazel JVM.
+    `BAZEL_SH` is unset keeps startup options identical across `sill` and `pwsh`
+    invocations so they share the warm Bazel JVM.
     """
     env = dict(os.environ if base_env is None else base_env)
     nt = (os.name == "nt") if is_windows is None else is_windows
