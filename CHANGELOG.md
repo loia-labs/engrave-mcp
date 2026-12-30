@@ -46,4 +46,4 @@ Initial public preview release of `engrave-mcp`.
 - **Release provenance**: GitHub build provenance attestations for release
   archives.
 
-[0.1.0]: https://github.com/engrave-music/engrave-mcp/releases/tag/v0.1.0
+[0.1.0]: https://github.com/loia-labs/engrave-mcp/releases/tag/v0.1.0

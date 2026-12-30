@@ -2,15 +2,15 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-dark-framed.svg"
+      srcset="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-dark-framed.svg"
     />
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-light-framed.svg"
+      srcset="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-light-framed.svg"
     />
     <img
       alt="engrave-mcp"
-      src="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-light-framed.svg"
+      src="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-light-framed.svg"
       width="128"
     />
   </picture>
@@ -20,7 +20,7 @@
   <p>Native music engraving and audio synthesis for AI agents.</p>
 
   <p>
-    <a href="https://github.com/engrave-music/engrave-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/engrave-music/engrave-mcp/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://github.com/loia-labs/engrave-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/loia-labs/engrave-mcp/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-blue.svg" /></a>
     <img alt="C++23" src="https://img.shields.io/badge/C%2B%2B-23-00599C.svg" />
     <img alt="Bazel" src="https://img.shields.io/badge/Build-Bazel-43A047.svg" />
@@ -33,7 +33,7 @@
   </p>
 </div>
 
-We forked and heavily refactored MuseScore into a lightweight, high-performance engraving engine, [Engrave](https://github.com/engrave-music/engrave), and built `engrave-mcp` on top of it so LLM agents can directly create, edit, inspect, render, and synthesize sheet music.
+We forked and heavily refactored MuseScore into a lightweight, high-performance engraving engine, [Engrave](https://github.com/loia-labs/engrave), and built `engrave-mcp` on top of it so LLM agents can directly create, edit, inspect, render, and synthesize sheet music.
 
 ## Highlights
 
@@ -41,7 +41,7 @@ We forked and heavily refactored MuseScore into a lightweight, high-performance 
 - **Closed-loop agent workflow**: Apply atomic batch edits using a compact phrase syntax (`write_phrase`), snapshot and roll back with in-memory checkpoints, run built-in engraving collision lint, and render PNG/SVG/PDF pages for visual self-checks.
 - **Built-in audio synthesis & mixing**: Powered by FluidSynth and Muse Reverb DSP, supporting per-track volume, pan, mute, and solo, plus runtime switching of custom SoundFonts (`.sf2`/`.sf3`) and fonts (`.ttf`/`.otf`).
 - **Full MCP support**: Compatible with both stateless (`2026-07-28`) and session (`2025-11-25` / `2025-06-18`) stdio MCP modes.
-- **Rewritten native architecture**: Built with [xclang](https://github.com/clice-io/xclang) and our own modular foundation library [loia](https://github.com/engrave-music/loia) with zero STL dependency. Fully modularized in C++23 with Qt, exceptions, and RTTI stripped out for smaller binaries, faster builds, and higher performance.
+- **Rewritten native architecture**: Built with [xclang](https://github.com/clice-io/xclang) and our own modular foundation library [loia](https://github.com/loia-labs/loia) with zero STL dependency. Fully modularized in C++23 with Qt, exceptions, and RTTI stripped out for smaller binaries, faster builds, and higher performance.
 
 ## Supported Formats
 
@@ -55,13 +55,13 @@ We forked and heavily refactored MuseScore into a lightweight, high-performance 
 
 ## Install
 
-Prebuilt archives for **Windows x64** and **Linux x64** are published on [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases). _(macOS is not supported yet since we don't have a Mac for development/testing—contributions from macOS developers are welcome!)_
+Prebuilt archives for **Windows x64** and **Linux x64** are published on [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases). _(macOS is not supported yet since we don't have a Mac for development/testing—contributions from macOS developers are welcome!)_
 
 Each archive bundles a default SoundFont and notation assets, ready to run out of the box with **zero CLI flags**.
 
 ### Windows x64
 
-1. Download the Windows archive (`engrave-mcp-<version>-windows-x86_64.zip`) from [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases).
+1. Download the Windows archive (`engrave-mcp-<version>-windows-x86_64.zip`) from [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases).
 2. Extract it to a permanent folder, for example `C:\Tools\`:
    ```powershell
    Expand-Archive -LiteralPath engrave-mcp-<version>-windows-x86_64.zip -DestinationPath C:\Tools\
@@ -75,7 +75,7 @@ All third-party C/C++ libraries and toolchain runtimes are statically linked; on
 
 ### Linux x64
 
-1. Download the Linux archive (`engrave-mcp-<version>-linux-x86_64.tar.gz`) from [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases).
+1. Download the Linux archive (`engrave-mcp-<version>-linux-x86_64.tar.gz`) from [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases).
 2. Extract it to a permanent directory, for example `~/.local/share/engrave-mcp/`:
    ```bash
    mkdir -p ~/.local/share/engrave-mcp

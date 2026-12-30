@@ -12,8 +12,8 @@ Security fixes are applied to the latest `0.1.x` release on `main`.
 
 Please **do not** report security vulnerabilities in public GitHub issues.
 
-Use [GitHub Security Advisories](https://github.com/engrave-music/engrave-mcp/security/advisories/new)
-for `engrave-music/engrave-mcp` to submit a private report. Include:
+Use [GitHub Security Advisories](https://github.com/loia-labs/engrave-mcp/security/advisories/new)
+for `loia-labs/engrave-mcp` to submit a private report. Include:
 
 - A description of the issue and its impact (crash, memory corruption, arbitrary
   file access, denial of service, etc.).

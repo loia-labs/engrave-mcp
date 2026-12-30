@@ -2,15 +2,15 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-dark-framed.svg"
+      srcset="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-dark-framed.svg"
     />
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-light-framed.svg"
+      srcset="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-light-framed.svg"
     />
     <img
       alt="engrave-mcp"
-      src="https://raw.githubusercontent.com/engrave-music/.github/main/assets/logo/engrave-music-light-framed.svg"
+      src="https://raw.githubusercontent.com/loia-labs/.github/main/assets/logo/engrave-music-light-framed.svg"
       width="128"
     />
   </picture>
@@ -20,7 +20,7 @@
   <p>为 Agent 提供原生音乐制谱与音频合成能力</p>
 
   <p>
-    <a href="https://github.com/engrave-music/engrave-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/engrave-music/engrave-mcp/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://github.com/loia-labs/engrave-mcp/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/loia-labs/engrave-mcp/actions/workflows/ci.yml/badge.svg" /></a>
     <a href="LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-blue.svg" /></a>
     <img alt="C++23" src="https://img.shields.io/badge/C%2B%2B-23-00599C.svg" />
     <img alt="Bazel" src="https://img.shields.io/badge/Build-Bazel-43A047.svg" />
@@ -33,7 +33,7 @@
   </p>
 </div>
 
-我们 fork 了 MuseScore 并进行了大量重构，构建了一个轻量高效的核心制谱引擎 [Engrave](https://github.com/engrave-music/engrave)，并在其基础上开发了 `engrave-mcp`，让 LLM Agent 能够直接调用专业的乐谱排版与音频合成能力。
+我们 fork 了 MuseScore 并进行了大量重构，构建了一个轻量高效的核心制谱引擎 [Engrave](https://github.com/loia-labs/engrave)，并在其基础上开发了 `engrave-mcp`，让 LLM Agent 能够直接调用专业的乐谱排版与音频合成能力。
 
 ## 核心特性
 
@@ -41,7 +41,7 @@
 - **面向 Agent 的闭环工作流**：用紧凑的短语语法（`write_phrase`）原子化批量编辑，用内存检查点随时回滚试错，还能运行内置的排版碰撞检查并直接渲染 PNG/SVG/PDF 供视觉自检。
 - **内置音频合成与混音**：基于 FluidSynth 与 Muse Reverb DSP，支持分轨音量、声像、静音与独奏；支持在运行时动态更换自定义音色库（`.sf2`/`.sf3`）与字体（`.ttf`/`.otf`）。
 - **完整的 MCP 协议支持**：同时兼容无状态模式（`2026-07-28`）与会话模式（`2025-11-25` / `2025-06-18`）。
-- **完全重写的原生架构**：基于 [xclang](https://github.com/clice-io/xclang) 与自有的模块化基础库 [loia](https://github.com/engrave-music/loia)，不依赖 STL。完全基于 C++23 模块构建，剥离了 MuseScore 本体的 Qt、异常和 RTTI 等依赖，使二进制更小、性能更高、编译更快。
+- **完全重写的原生架构**：基于 [xclang](https://github.com/clice-io/xclang) 与自有的模块化基础库 [loia](https://github.com/loia-labs/loia)，不依赖 STL。完全基于 C++23 模块构建，剥离了 MuseScore 本体的 Qt、异常和 RTTI 等依赖，使二进制更小、性能更高、编译更快。
 
 ## 支持格式
 
@@ -55,13 +55,13 @@
 
 ## 安装
 
-**Windows x64** 与 **Linux x64** 预编译压缩包发布在 [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases)（目前因缺少 Mac 设备暂未提供 macOS 支持，欢迎有 Mac 环境的开发者一起贡献）。
+**Windows x64** 与 **Linux x64** 预编译压缩包发布在 [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases)（目前因缺少 Mac 设备暂未提供 macOS 支持，欢迎有 Mac 环境的开发者一起贡献）。
 
 压缩包自带基础音源，开箱即用，**无需任何启动参数**。
 
 ### Windows x64
 
-1. 从 [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases) 下载 Windows 压缩包（`engrave-mcp-<version>-windows-x86_64.zip`）。
+1. 从 [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases) 下载 Windows 压缩包（`engrave-mcp-<version>-windows-x86_64.zip`）。
 2. 解压到固定目录，例如 `C:\Tools\`：
    ```powershell
    Expand-Archive -LiteralPath engrave-mcp-<version>-windows-x86_64.zip -DestinationPath C:\Tools\
@@ -75,7 +75,7 @@
 
 ### Linux x64
 
-1. 从 [GitHub Releases](https://github.com/engrave-music/engrave-mcp/releases) 下载 Linux 压缩包（`engrave-mcp-<version>-linux-x86_64.tar.gz`）。
+1. 从 [GitHub Releases](https://github.com/loia-labs/engrave-mcp/releases) 下载 Linux 压缩包（`engrave-mcp-<version>-linux-x86_64.tar.gz`）。
 2. 解压到固定目录，例如 `~/.local/share/engrave-mcp/`：
    ```bash
    mkdir -p ~/.local/share/engrave-mcp

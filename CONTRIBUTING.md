@@ -9,7 +9,7 @@ Thank you for your interest in contributing to `engrave-mcp`.
 and Linux are supported (no WSL, no host MSVC STL or `libstdc++` probing).
 
 ```bash
-git clone --recursive https://github.com/engrave-music/engrave-mcp.git
+git clone --recursive https://github.com/loia-labs/engrave-mcp.git
 cd engrave-mcp
 pixi install --locked
 pixi run --locked python scripts/bootstrap.py --soundfont
@@ -67,7 +67,7 @@ pixi run --locked python tests/engrave_mcp_testing/generate_tool_schema.py \
 ## Engine Submodule (`vendor/engrave`)
 
 `vendor/engrave` is a pinned submodule pointing to
-[engrave-music/engrave](https://github.com/engrave-music/engrave). When a change
+[loia-labs/engrave](https://github.com/loia-labs/engrave). When a change
 spans the engine and host, land and push the engine commit on `main` first,
 then update the submodule pointer in `engrave-mcp`.
 

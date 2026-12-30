@@ -1,7 +1,7 @@
 # Third-party notices
 
 - `FluidR3Mono_License.md` contains the MIT notice for `FluidR3Mono_GM.sf3`.
-  `scripts/bootstrap.py` downloads this SoundFont from `engrave-music/assets`
+  `scripts/bootstrap.py` downloads this SoundFont from `loia-labs/assets`
   (`soundfonts-v1`). The notice is byte-identical to the MuseScore `2.1`
   SoundFont notice
   (SHA-256 `09926f9451f751408abd65162c99343f840234d2a708584808fd46427633063f`).
@@ -18,7 +18,7 @@
   - `fluidsynth/` for FluidSynth 2.3.3 (`2.3.3.engrave.2`, LGPL-2.1-or-later)
   - `harfbuzz/` for stock HarfBuzz 12.3.0, including `hb-ucd.cc` (ISC, generated from Unicode 17.0.0 character data under `Unicode-3.0`) and its Microsoft Universal Shaping Engine tables
   - `libpng/` for libpng 1.6.59
-  - `loia/` for `engrave-music/loia` 0.24.0 (MIT; pure C++23 modules for core vocabulary, UTF-8 utilities, fat-pointer traits, formatting/JSON/XML, checked scanning/buffered I/O, and OS/path/FS/env/IO utilities; `loia/THIRD_PARTY.md` records the MIT attributions for its incorporated `pugixml 1.15` core (`loia.xml`), `vitaut/zmij`, and `OffsetAllocator`)
+  - `loia/` for `loia-labs/loia` 0.24.0 (MIT; pure C++23 modules for core vocabulary, UTF-8 utilities, fat-pointer traits, formatting/JSON/XML, checked scanning/buffered I/O, and OS/path/FS/env/IO utilities; `loia/THIRD_PARTY.md` records the MIT attributions for its incorporated `pugixml 1.15` core (`loia.xml`), `vitaut/zmij`, and `OffsetAllocator`)
   - `pixman/` for pixman 0.46.4 (`0.46.4.engrave.1`, MIT)
   - `stb_vorbis/` for `stb_vorbis` 1.22 (MIT / Unlicense)
   - `zlib/` for zlib 1.3.2

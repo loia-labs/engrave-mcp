@@ -81,7 +81,7 @@ def validate(project_root: Path, source_root: Path) -> list[str]:
             )
 
     expected_rc_flags = (
-        "--registry=https://raw.githubusercontent.com/engrave-music/bazel-registry/main",
+        "--registry=https://raw.githubusercontent.com/loia-labs/bazel-registry/main",
         "--platforms=@xclang//platforms:x86_64-w64-mingw32",
         "--@harfbuzz//:freetype=@freetype",
         r"--per_file_copt=harfbuzz[^/]*/src/.*\.cc$@-DHB_CUSTOM_MALLOC",

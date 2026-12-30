@@ -329,7 +329,7 @@ jobs:
 
             ### Corresponding Source (GPLv3 §6)
             - `engrave-mcp`: tag `${{ needs.validate.outputs.release_tag }}` (commit `${{ github.sha }}`) — https://github.com/${{ github.repository }}/tree/${{ github.sha }}
-            - `vendor/engrave`: commit `${{ needs.validate.outputs.engine_sha }}` — https://github.com/engrave-music/engrave/tree/${{ needs.validate.outputs.engine_sha }}
+            - `vendor/engrave`: commit `${{ needs.validate.outputs.engine_sha }}` — https://github.com/loia-labs/engrave/tree/${{ needs.validate.outputs.engine_sha }}
 
             ### Platform Notes & Integrity
             - **Windows x86_64** (`.zip`): Windows 10/11; all third-party C/C++ libraries and toolchain runtimes are statically linked (no Visual C++ Redistributable required).

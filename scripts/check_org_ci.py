@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Check the latest GitHub Actions CI run on `main` across engrave-music repos.
+"""Check the latest GitHub Actions CI run on `main` across loia-labs repos.
 
 Examples:
     python scripts/check_org_ci.py
-    python scripts/check_org_ci.py --repo engrave-music/bazel-registry
+    python scripts/check_org_ci.py --repo loia-labs/bazel-registry
     python scripts/check_org_ci.py --strict-in-progress
 
 Exits 0 when every checked repository's latest `main` CI run concluded with
@@ -21,10 +21,10 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 DEFAULT_REPOS = (
-    "engrave-music/bazel-registry",
-    "engrave-music/loia",
-    "engrave-music/engrave",
-    "engrave-music/engrave-mcp",
+    "loia-labs/bazel-registry",
+    "loia-labs/loia",
+    "loia-labs/engrave",
+    "loia-labs/engrave-mcp",
 )
 ERROR_LINE_RE = re.compile(r"ERROR:|error:|##\[error\]")
 
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         "--repo",
         action="append",
         dest="repos",
-        help="Repository to check (repeatable; defaults to all 4 core engrave-music repos)",
+        help="Repository to check (repeatable; defaults to all 4 core loia-labs repos)",
     )
     parser.add_argument("--workflow", default="CI", help="Workflow name (default: CI)")
     parser.add_argument("--branch", default="main", help="Branch name (default: main)")
